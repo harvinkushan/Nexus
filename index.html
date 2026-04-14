@@ -51,7 +51,7 @@
   .hero-actions{display:flex;gap:24px;align-items:center;opacity:0;animation:fadeUp .8s .8s forwards;}
   .btn-primary{background:var(--accent);color:var(--ink);border:none;padding:15px 38px;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;cursor:none;transition:background .3s,transform .2s,box-shadow .3s;text-decoration:none;display:inline-block;}
   .btn-primary:hover{background:var(--spark);transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,184,154,.2);}
-  .btn-ghost{color:var(--mist);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .3s;}
+  .btn-ghost{color:var(--mist);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .3s;background:none;border:none;cursor:none;font-family:'DM Mono',monospace;}
   .btn-ghost:hover{color:var(--accent);}
   .btn-ghost .arrow{transition:transform .25s;display:inline-block;}
   .btn-ghost:hover .arrow{transform:translateX(5px);}
@@ -170,6 +170,132 @@
   @keyframes tag-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
   .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ═══════════════════════════
+     ACCESS MODAL
+  ═══════════════════════════ */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(10,10,15,.88);
+    backdrop-filter:blur(16px) saturate(1.3);
+    z-index:800;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s ease;
+    padding:24px;
+  }
+  .overlay.open{opacity:1;pointer-events:all;}
+
+  .modal{
+    background:var(--ash);
+    border:1px solid var(--line);
+    width:100%;max-width:520px;
+    position:relative;
+    transform:translateY(24px) scale(.98);
+    transition:transform .35s cubic-bezier(.22,.68,0,1.2);
+    overflow:hidden;
+  }
+  .overlay.open .modal{transform:translateY(0) scale(1);}
+
+  .modal-top-bar{height:2px;background:linear-gradient(to right,transparent,var(--accent),transparent);}
+
+  .modal-inner{padding:44px 44px 40px;}
+
+  .modal-tag{
+    font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .modal-tag::before{content:'';width:20px;height:1px;background:var(--accent);}
+
+  .modal-title{
+    font-family:'Shippori Mincho',serif;
+    font-size:1.8rem;color:var(--spark);
+    font-weight:600;letter-spacing:-.02em;
+    margin-bottom:8px;line-height:1.1;
+  }
+  .modal-sub{font-size:.72rem;line-height:1.8;color:var(--ghost);margin-bottom:36px;}
+
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+
+  .form-label{
+    font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);
+  }
+
+  .form-input{
+    background:var(--ink);
+    border:1px solid rgba(200,184,154,.12);
+    color:var(--spark);
+    font-family:'DM Mono',monospace;
+    font-size:.72rem;
+    padding:12px 14px;
+    outline:none;
+    transition:border-color .2s,box-shadow .2s;
+    -webkit-appearance:none;appearance:none;
+    border-radius:0;width:100%;
+    cursor:text;
+  }
+  .form-input::placeholder{color:rgba(152,152,170,.35);}
+  .form-input:focus{border-color:rgba(200,184,154,.45);box-shadow:0 0 0 3px rgba(200,184,154,.06);}
+  .form-input.invalid{border-color:rgba(208,138,138,.5);}
+
+  .form-error{font-size:.58rem;color:#d08a8a;margin-top:3px;display:none;}
+
+  .modal-divider{height:1px;background:var(--line);margin:24px 0;}
+
+  .tier-label{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:14px;}
+
+  .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px;}
+  .tier-card{
+    border:1px solid rgba(200,184,154,.1);
+    padding:14px 12px;
+    cursor:pointer;
+    transition:border-color .2s,background .2s;
+    position:relative;
+    background:var(--ink);
+    text-align:center;
+  }
+  .tier-card:hover{border-color:rgba(200,184,154,.3);}
+  .tier-card.selected{border-color:var(--accent);background:rgba(200,184,154,.04);}
+  .tier-card.selected::after{
+    content:'✓';position:absolute;top:6px;right:8px;
+    font-size:.5rem;color:var(--accent);
+  }
+  .tier-name{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--spark);margin-bottom:4px;}
+  .tier-price{font-size:.58rem;color:var(--mist);}
+
+  .modal-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .btn-submit{
+    background:var(--accent);color:var(--ink);border:none;
+    padding:14px 36px;
+    font-family:'DM Mono',monospace;font-size:.66rem;
+    letter-spacing:.22em;text-transform:uppercase;
+    cursor:pointer;transition:background .25s,transform .15s;flex-shrink:0;
+  }
+  .btn-submit:hover{background:var(--spark);transform:translateY(-1px);}
+  .privacy-note{font-size:.58rem;color:rgba(152,152,170,.45);line-height:1.6;}
+
+  .modal-close{
+    position:absolute;top:18px;right:20px;
+    background:none;border:none;color:var(--mist);
+    font-size:1.1rem;cursor:pointer;line-height:1;
+    padding:4px 8px;transition:color .2s;font-family:monospace;
+  }
+  .modal-close:hover{color:var(--accent);}
+
+  .success-state{display:none;text-align:center;padding:60px 44px;}
+  .success-icon{font-size:2rem;margin-bottom:20px;color:var(--accent);font-family:monospace;}
+  .success-title{font-family:'Shippori Mincho',serif;font-size:1.6rem;color:var(--spark);margin-bottom:12px;}
+  .success-msg{font-size:.72rem;line-height:1.8;color:var(--ghost);max-width:300px;margin:0 auto 28px;}
+  .btn-close-success{
+    background:transparent;border:1px solid var(--line);
+    color:var(--mist);font-family:'DM Mono',monospace;
+    font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+    padding:12px 28px;cursor:pointer;
+    transition:border-color .2s,color .2s;
+  }
+  .btn-close-success:hover{border-color:var(--accent);color:var(--accent);}
 </style>
 </head>
 <body>
@@ -177,6 +303,9 @@
 <div class="cursor" id="cursor"></div>
 <div class="scroll-progress" id="scrollProgress"></div>
 
+<!-- ═══════════════════════════
+     NAVIGATION
+═══════════════════════════ -->
 <nav>
   <a href="#" class="nav-logo">NEXUS</a>
   <ul class="nav-links">
@@ -185,9 +314,12 @@
     <li><a href="#pricing">Pricing</a></li>
     <li><a href="#about">About</a></li>
   </ul>
-  <button class="nav-cta">Request Access</button>
+  <button class="nav-cta" onclick="openModal('Resonance')">Request Access</button>
 </nav>
 
+<!-- ═══════════════════════════
+     HERO
+═══════════════════════════ -->
 <section class="hero" id="hero">
   <canvas id="hero-canvas"></canvas>
 
@@ -196,7 +328,7 @@
     <h1>The AI that<br><em>thinks</em><br>with you.</h1>
     <p class="hero-sub">Nexus is an ambient intelligence platform that integrates with how you already work — hearing, seeing, reasoning, and acting alongside you in real time.</p>
     <div class="hero-actions">
-      <a href="#" class="btn-primary">Get Early Access</a>
+      <button class="btn-primary" onclick="openModal('Resonance')">Get Early Access</button>
       <a href="#how" class="btn-ghost">See how it works <span class="arrow">→</span></a>
     </div>
   </div>
@@ -210,13 +342,19 @@
   </div>
 </section>
 
+<!-- ═══════════════════════════
+     STATS
+═══════════════════════════ -->
 <div class="stats-strip">
-  <div class="stat-item reveal"><span class="stat-num" id="sn0">2ms</span><span class="stat-label">Avg. response latency</span></div>
-  <div class="stat-item reveal"><span class="stat-num" id="sn1">99.97%</span><span class="stat-label">Platform uptime</span></div>
-  <div class="stat-item reveal"><span class="stat-num" id="sn2">12+</span><span class="stat-label">Native integrations</span></div>
+  <div class="stat-item reveal"><span class="stat-num">2ms</span><span class="stat-label">Avg. response latency</span></div>
+  <div class="stat-item reveal"><span class="stat-num">99.97%</span><span class="stat-label">Platform uptime</span></div>
+  <div class="stat-item reveal"><span class="stat-num">12+</span><span class="stat-label">Native integrations</span></div>
   <div class="stat-item reveal"><span class="stat-num">∞</span><span class="stat-label">Context retention</span></div>
 </div>
 
+<!-- ═══════════════════════════
+     FEATURES
+═══════════════════════════ -->
 <section id="features">
   <div class="features-header reveal">
     <div><div class="section-tag">Capabilities</div><h2>Built for how you actually think</h2></div>
@@ -232,6 +370,9 @@
   </div>
 </section>
 
+<!-- ═══════════════════════════
+     HOW IT WORKS
+═══════════════════════════ -->
 <section class="how-section" id="how">
   <div class="how-layout">
     <div>
@@ -260,6 +401,9 @@
   </div>
 </section>
 
+<!-- ═══════════════════════════
+     TESTIMONIALS
+═══════════════════════════ -->
 <section id="about">
   <div class="reveal"><div class="section-tag">Early Access</div><h2>What researchers are saying</h2></div>
   <div class="testimonials-grid">
@@ -269,25 +413,75 @@
   </div>
 </section>
 
+<!-- ═══════════════════════════
+     PRICING
+═══════════════════════════ -->
 <section class="pricing-section" id="pricing">
   <div class="reveal"><div class="section-tag">Pricing</div><h2>Access that scales<br>with your ambition</h2></div>
   <div class="pricing-grid">
-    <div class="pricing-card reveal"><div class="plan-badge">Free</div><div class="plan-name">Observer</div><div class="plan-price">$0</div><div class="plan-cycle">/ forever</div><ul class="plan-features"><li>100 interactions / month</li><li>Basic voice + text</li><li>7-day memory window</li><li>2 integrations</li><li>Community support</li></ul><a href="#" class="btn-plan btn-plan-outline">Get Started</a></div>
-    <div class="pricing-card featured reveal"><div class="plan-badge">Most Popular</div><div class="plan-name">Resonance</div><div class="plan-price">$29</div><div class="plan-cycle">/ month, billed annually</div><ul class="plan-features"><li>Unlimited interactions</li><li>Full vision engine access</li><li>Persistent memory, unlimited</li><li>All 12+ integrations</li><li>Priority response queuing</li><li>Local-first processing</li></ul><a href="#" class="btn-plan btn-plan-fill">Start Free Trial</a></div>
-    <div class="pricing-card reveal"><div class="plan-badge">Enterprise</div><div class="plan-name">Stratum</div><div class="plan-price">—</div><div class="plan-cycle">Custom pricing</div><ul class="plan-features"><li>Team-wide deployment</li><li>Shared organizational memory</li><li>Custom model fine-tuning</li><li>On-premise / air-gap options</li><li>Dedicated support engineer</li><li>SLA guarantees</li></ul><a href="#" class="btn-plan btn-plan-outline">Contact Sales</a></div>
+    <div class="pricing-card reveal">
+      <div class="plan-badge">Free</div>
+      <div class="plan-name">Observer</div>
+      <div class="plan-price">$0</div>
+      <div class="plan-cycle">/ forever</div>
+      <ul class="plan-features">
+        <li>100 interactions / month</li>
+        <li>Basic voice + text</li>
+        <li>7-day memory window</li>
+        <li>2 integrations</li>
+        <li>Community support</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline" onclick="openModal('Observer')">Get Started</button>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Resonance</div>
+      <div class="plan-price">$29</div>
+      <div class="plan-cycle">/ month, billed annually</div>
+      <ul class="plan-features">
+        <li>Unlimited interactions</li>
+        <li>Full vision engine access</li>
+        <li>Persistent memory, unlimited</li>
+        <li>All 12+ integrations</li>
+        <li>Priority response queuing</li>
+        <li>Local-first processing</li>
+      </ul>
+      <button class="btn-plan btn-plan-fill" onclick="openModal('Resonance')">Start Free Trial</button>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="plan-badge">Enterprise</div>
+      <div class="plan-name">Stratum</div>
+      <div class="plan-price">—</div>
+      <div class="plan-cycle">Custom pricing</div>
+      <ul class="plan-features">
+        <li>Team-wide deployment</li>
+        <li>Shared organizational memory</li>
+        <li>Custom model fine-tuning</li>
+        <li>On-premise / air-gap options</li>
+        <li>Dedicated support engineer</li>
+        <li>SLA guarantees</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline" onclick="openModal('Stratum')">Contact Sales</button>
+    </div>
   </div>
 </section>
 
+<!-- ═══════════════════════════
+     BOTTOM CTA
+═══════════════════════════ -->
 <section class="cta-section">
   <div class="section-tag reveal" style="justify-content:center">Join the waitlist</div>
   <h2 class="reveal">Intelligence<br>without friction.</h2>
   <p class="section-lead reveal" style="margin:0 auto 52px">Be among the first to experience an AI assistant that doesn't ask you to adapt to it.</p>
   <div class="cta-actions reveal">
-    <a href="#" class="btn-primary">Request Early Access</a>
+    <button class="btn-primary" onclick="openModal('Resonance')">Request Early Access</button>
     <a href="#" class="btn-ghost">Read the manifesto <span class="arrow">→</span></a>
   </div>
 </section>
 
+<!-- ═══════════════════════════
+     FOOTER
+═══════════════════════════ -->
 <footer>
   <div class="footer-grid">
     <div><div class="footer-brand">NEXUS</div><p class="footer-tagline">Building the ambient intelligence layer for human cognition. Based in San Francisco, deployed everywhere.</p></div>
@@ -297,6 +491,77 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Nexus AI, Inc. All rights reserved.</span><span>Built with intelligence. Designed with intent.</span></div>
 </footer>
+
+<!-- ═══════════════════════════
+     ACCESS MODAL
+═══════════════════════════ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modal">
+    <div class="modal-top-bar"></div>
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+
+    <!-- Form state -->
+    <div id="formState">
+      <div class="modal-inner">
+        <div class="modal-tag">Early Access</div>
+        <h2 class="modal-title" id="modalTitle">Request your<br>access.</h2>
+        <p class="modal-sub">Join the waitlist. We'll reach out when your slot opens.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="firstName">First name</label>
+            <input class="form-input" type="text" id="firstName" placeholder="First">
+            <span class="form-error" id="firstErr">Required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lastName">Last name</label>
+            <input class="form-input" type="text" id="lastName" placeholder="Last">
+            <span class="form-error" id="lastErr">Required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input class="form-input" type="email" id="email" placeholder="you@domain.com">
+          <span class="form-error" id="emailErr">Enter a valid email</span>
+        </div>
+
+        <div class="modal-divider"></div>
+
+        <span class="tier-label">Select your tier</span>
+        <div class="tier-grid" id="tierGrid">
+          <div class="tier-card" data-tier="Observer" onclick="selectTier(this)">
+            <div class="tier-name">Observer</div>
+            <div class="tier-price">Free</div>
+          </div>
+          <div class="tier-card selected" data-tier="Resonance" onclick="selectTier(this)">
+            <div class="tier-name">Resonance</div>
+            <div class="tier-price">$29 / mo</div>
+          </div>
+          <div class="tier-card" data-tier="Stratum" onclick="selectTier(this)">
+            <div class="tier-name">Stratum</div>
+            <div class="tier-price">Enterprise</div>
+          </div>
+        </div>
+
+        <div class="modal-divider"></div>
+
+        <div class="modal-footer">
+          <p class="privacy-note">No credit card required.<br>Zero spam, unsubscribe anytime.</p>
+          <button class="btn-submit" onclick="submitForm()">Submit Request</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success state -->
+    <div class="success-state" id="successState">
+      <div class="success-icon">◎</div>
+      <div class="success-title">You're on the list.</div>
+      <p class="success-msg">We'll reach out when your <strong id="chosenTier" style="color:var(--accent);font-weight:400;"></strong> slot is ready. Keep an eye on your inbox.</p>
+      <button class="btn-close-success" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ═══════════════════════════
@@ -316,7 +581,6 @@
 
   const ACCENT = new THREE.Color(0xc8b89a);
 
-  // Star field
   const starGeo = new THREE.BufferGeometry();
   const sPos = new Float32Array(400 * 3);
   for(let i=0;i<400*3;i++) sPos[i]=(Math.random()-.5)*28;
@@ -326,13 +590,11 @@
     blending: THREE.AdditiveBlending, depthWrite: false
   })));
 
-  // Wireframe icosphere
   const icoGeo = new THREE.IcosahedronGeometry(1.25, 2);
   const icoMat = new THREE.MeshBasicMaterial({ color: ACCENT, wireframe: true, transparent: true, opacity: 0.06 });
   const ico = new THREE.Mesh(icoGeo, icoMat);
   scene.add(ico);
 
-  // Torus rings
   function makeRing(r, tube, rotX, rotY, opacity) {
     const m = new THREE.Mesh(
       new THREE.TorusGeometry(r, tube, 16, 140),
@@ -345,7 +607,6 @@
   const ring2 = makeRing(1.75, 0.002, Math.PI/3.5, Math.PI/5, 0.15);
   const ring3 = makeRing(1.35, 0.002, Math.PI/1.8, Math.PI/3, 0.12);
 
-  // Core sphere with custom shader
   const coreMat = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
@@ -356,7 +617,6 @@
       varying vec3 vPos;
       uniform float uTime;
       uniform vec2 uMouse;
-
       vec3 mod289v(vec3 x){return x-floor(x*(1./289.))*289.;}
       vec4 mod289v(vec4 x){return x-floor(x*(1./289.))*289.;}
       vec4 perm(vec4 x){return mod289v(((x*34.)+1.)*x);}
@@ -397,7 +657,6 @@
         m2=m2*m2;
         return 42.*dot(m2*m2,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
       }
-
       void main(){
         vN=normalize(normalMatrix*normal);
         vec3 pos=position;
@@ -429,7 +688,6 @@
   const core = new THREE.Mesh(new THREE.SphereGeometry(.75, 80, 80), coreMat);
   scene.add(core);
 
-  // Inner glow sphere
   const glowMat = new THREE.MeshBasicMaterial({
     color: ACCENT, transparent: true, opacity: .04,
     blending: THREE.AdditiveBlending, side: THREE.FrontSide, depthWrite: false
@@ -437,7 +695,6 @@
   const glow = new THREE.Mesh(new THREE.SphereGeometry(.6, 32, 32), glowMat);
   scene.add(glow);
 
-  // Orbit particles
   const PC = 100;
   const pGeo = new THREE.BufferGeometry();
   const pArr = new Float32Array(PC*3);
@@ -456,7 +713,6 @@
   const orbPts = new THREE.Points(pGeo, pMat);
   scene.add(orbPts);
 
-  // Connection lines between nearby particles (sparse)
   const lineGeo = new THREE.BufferGeometry();
   const linePositions = new Float32Array(PC*PC*6);
   lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions,3));
@@ -466,14 +722,12 @@
   }));
   scene.add(lineMat);
 
-  // Mouse
   let tMX=0, tMY=0, sMX=0, sMY=0;
   document.addEventListener('mousemove', e=>{
     tMX=(e.clientX/window.innerWidth-.5)*2;
     tMY=-(e.clientY/window.innerHeight-.5)*2;
   });
 
-  // Offset camera to right half
   function setViewOffset(){
     camera.setViewOffset(
       window.innerWidth, window.innerHeight,
@@ -516,7 +770,6 @@
     ring3.rotation.z = t*.13-sMX*.15;
     ring3.rotation.y = -sMY*.2;
 
-    // Orbit particles
     const pa = pGeo.attributes.position.array;
     for(let i=0;i<PC;i++){
       pAngles[i] += pSpeeds[i]*.009;
@@ -532,7 +785,6 @@
     }
     pGeo.attributes.position.needsUpdate = true;
 
-    // Sparse connection lines
     let li=0;
     for(let i=0;i<PC;i++){
       for(let j=i+1;j<PC;j++){
@@ -604,6 +856,99 @@ document.querySelectorAll('#termBody .t-line').forEach((l,i)=>{
   l.style.transition=`opacity .35s ${.5+i*.16}s`;
   setTimeout(()=>l.style.opacity='1', 60);
 });
+
+/* ═══════════════════════════
+   ACCESS MODAL
+═══════════════════════════ */
+let selectedTier = 'Resonance';
+
+function openModal(tier) {
+  if (tier) selectTierByName(tier);
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Ensure cursor style persists
+  setTimeout(()=>{
+    document.querySelectorAll('.modal a,.modal button,.tier-card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+      el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+    });
+  },50);
+}
+
+function closeModal() {
+  const overlay = document.getElementById('overlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    document.getElementById('formState').style.display = '';
+    document.getElementById('successState').style.display = 'none';
+    clearErrors();
+    document.getElementById('firstName').value = '';
+    document.getElementById('lastName').value = '';
+    document.getElementById('email').value = '';
+  }, 340);
+}
+
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+function selectTier(el) {
+  document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTier = el.dataset.tier;
+}
+
+function selectTierByName(name) {
+  document.querySelectorAll('.tier-card').forEach(c => {
+    c.classList.remove('selected');
+    if (c.dataset.tier === name) c.classList.add('selected');
+  });
+  selectedTier = name;
+}
+
+function clearErrors() {
+  ['firstName','lastName','email'].forEach(id => {
+    document.getElementById(id).classList.remove('invalid');
+  });
+  ['firstErr','lastErr','emailErr'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+}
+
+function submitForm() {
+  clearErrors();
+  const first = document.getElementById('firstName').value.trim();
+  const last  = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  let valid = true;
+
+  if (!first) {
+    document.getElementById('firstName').classList.add('invalid');
+    document.getElementById('firstErr').style.display = 'block';
+    valid = false;
+  }
+  if (!last) {
+    document.getElementById('lastName').classList.add('invalid');
+    document.getElementById('lastErr').style.display = 'block';
+    valid = false;
+  }
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRe.test(email)) {
+    document.getElementById('email').classList.add('invalid');
+    document.getElementById('emailErr').style.display = 'block';
+    valid = false;
+  }
+  if (!valid) return;
+
+  document.getElementById('formState').style.display = 'none';
+  document.getElementById('chosenTier').textContent = selectedTier;
+  document.getElementById('successState').style.display = 'block';
+}
 </script>
 </body>
 </html>
